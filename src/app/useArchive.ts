@@ -16,9 +16,14 @@ export function useArchive() {
   function store(take: Performance) {
     replace([take, ...current.current.filter(value => value.id !== take.id)].slice(0, 4));
   }
-  function importTake(text: string) {
-    try { store(parsePerformance(text)); }
-    catch (error) { setStatus(error instanceof Error ? error.message : '导入失败'); }
+  function importTake(text: string): boolean {
+    try {
+      store(parsePerformance(text));
+      return true;
+    } catch (error) {
+      setStatus(error instanceof Error ? error.message : '导入失败');
+      return false;
+    }
   }
   return { takes, status, setStatus, store, importTake, remove: (id: string) => replace(current.current.filter(take => take.id !== id)) };
 }
